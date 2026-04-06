@@ -7,7 +7,7 @@ class Article(models.Model):
     ]
 
     title = models.CharField(max_length=255)
-    summary = models.TextField(blank=True, null=True)
+    summary = models.TextField(blank=True)
     content = models.TextField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="draft")
     view_count = models.PositiveIntegerField(default=0)
