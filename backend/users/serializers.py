@@ -1,6 +1,7 @@
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
+User = get_user_model()
 
 class LoginSerializer(serializers.Serializer):
     username = serializers.CharField()
@@ -10,4 +11,4 @@ class LoginSerializer(serializers.Serializer):
 class MeSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'is_staff', 'is_superuser']
+        fields = ["id", "username", "email", "role", "is_staff"]

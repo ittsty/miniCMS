@@ -51,7 +51,7 @@ class LoginView(APIView):
             httponly=settings.JWT_COOKIE_HTTP_ONLY,
             secure=settings.JWT_COOKIE_SECURE,
             samesite=settings.JWT_COOKIE_SAMESITE,
-            max_age=60 * 60,  # 1 ชั่วโมง
+            max_age=60 * 60,
         )
 
         return response

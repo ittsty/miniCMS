@@ -1,5 +1,8 @@
+.env
 .env.*
 !.env.example
+!.env.*.example
+
 
 __pycache__/
 *.py[cod]
@@ -37,3 +40,4 @@ docker-compose.override.yml
 
 *.pem
 *.key
+backend/.env

@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404
 from django.db.models import F
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from users.permissions import IsAdminUserStaff
@@ -53,7 +53,7 @@ def like_article(request, article_id):
 
 
 @api_view(['GET', 'POST'])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsAdminUserStaff])
 def admin_article_list_create(request):
     if request.method == 'GET':
         articles = Article.objects.all().order_by('-created_at')
@@ -68,7 +68,7 @@ def admin_article_list_create(request):
 
 
 @api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsAdminUserStaff])
 def admin_article_detail(request, article_id):
     article = get_object_or_404(Article, id=article_id)
 
