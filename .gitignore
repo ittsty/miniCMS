@@ -1,5 +1,8 @@
 .env
 .env.*
+**/.env
+
+หรือสั้น ๆ:
 !.env.example
 !.env.*.example
 

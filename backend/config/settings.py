@@ -110,10 +110,11 @@ SIMPLE_JWT = {
 
 JWT_COOKIE_NAME = 'access_token'
 JWT_COOKIE_HTTP_ONLY = True
+# for dev-mode
 JWT_COOKIE_SECURE = False
 JWT_COOKIE_SAMESITE = 'Lax'
 
 CORS_ALLOWED_ORIGINS = [
-    os.getenv("CORS_ALLOWED_ORIGINS","http://localhost:3000")
+    os.getenv("CORS_ALLOWED_ORIGINS","http://localhost:3000").split(",")
 ]
 CORS_ALLOW_CREDENTIALS = True

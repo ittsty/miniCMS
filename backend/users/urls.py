@@ -1,8 +1,8 @@
 from django.urls import path
-from .views import LoginView, LogoutView, MeView
+from .views import auth_login, auth_logout,auth_me
 
 urlpatterns = [
-    path('login/', LoginView.as_view(), name='auth-login'),
-    path('logout/', LogoutView.as_view(), name='auth-logout'),
-    path('me/', MeView.as_view(), name='auth-me'),
+    path('login/', auth_login, name='auth-login'),
+    path('logout/', auth_logout, name='auth-logout'),
+    path('me/', auth_me, name='auth-me'),
 ]
