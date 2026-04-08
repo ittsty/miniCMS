@@ -6,6 +6,6 @@ type Props = {
   };
 };
 export default async function ArticleDetailPage({ params }: Props) {
-    const { id } = await params
+  const { id } = await params;
   return <ArticleDetailView id={id} />;
 }
