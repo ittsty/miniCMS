@@ -115,6 +115,6 @@ JWT_COOKIE_SECURE = False
 JWT_COOKIE_SAMESITE = 'Lax'
 
 CORS_ALLOWED_ORIGINS = [
-    os.getenv("CORS_ALLOWED_ORIGINS","http://localhost:3000").split(",")
+    os.getenv("CORS_ALLOWED_ORIGINS")
 ]
 CORS_ALLOW_CREDENTIALS = True
