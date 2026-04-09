@@ -34,6 +34,10 @@ export const articleServices = {
     const res = await api.get(`articles/${id}/`);
     return res.data;
   },
+  increaseView: async (id: string) => {
+    const res = await api.post(`articles/${id}/view/`);
+    return res.data;
+  },
   likeArticle: async (id: string) => {
     const res = await api.post(`articles/${id}/like/`);
     return res.data;

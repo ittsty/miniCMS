@@ -25,14 +25,26 @@ def public_article_list(request):
 @permission_classes([AllowAny])
 def public_article_detail(request, article_id):
     article = get_object_or_404(Article, id=article_id, status='published')
+    serializer = ArticleDetailSerializer(article)
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def increase_article_view(request, article_id):
+    article = get_object_or_404(Article, id=article_id, status='published')
 
     article.view_count = F('view_count') + 1
     article.save(update_fields=['view_count'])
     article.refresh_from_db()
 
-    serializer = ArticleDetailSerializer(article)
-    return Response(serializer.data, status=status.HTTP_200_OK)
-
+    return Response(
+        {
+            'message': 'View count increased successfully',
+            'view_count': article.view_count,
+        },
+        status=status.HTTP_200_OK
+    )
 
 @api_view(['POST'])
 @permission_classes([AllowAny])

@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.db import connection
 from articles.models import Article
 
 
@@ -8,7 +9,17 @@ class Command(BaseCommand):
 
     def handle(self, *args, **kwargs):
         self.stdout.write(self.style.SUCCESS("🚀 Seeding data..."))
+        User = get_user_model()
 
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                TRUNCATE TABLE
+                    articles_article,
+                    users_user
+                RESTART IDENTITY CASCADE;
+            """)
+
+        self.stdout.write(self.style.WARNING("🧹 All tables truncated (ID reset)"))
         # ======================
         # 1) Seed Admin User
         # ======================

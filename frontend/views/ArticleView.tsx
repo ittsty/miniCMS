@@ -20,30 +20,31 @@ export default function ArticleDetailView({ id }: Props) {
   const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(true);
   const [likeLoading, setLikeLoading] = useState(false);
-  const fetchedRef = useRef(false);
 
   useEffect(() => {
-    fetchedRef.current = false;
-  }, [id]);
-
-  useEffect(() => {
-    if (fetchedRef.current) return;
-    fetchedRef.current = true; // กัน dev mode unmount behavior
-
-    const fetchData = async () => {
+    const fetchArticleAndIncreaseView = async () => {
       try {
         setLoading(true);
+
         const data = await articleServices.getArticleDetail(id);
         setArticle(data);
+
+        const viewResult = await articleServices.increaseView(id);
+        setArticle((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            view_count: viewResult?.view_count ?? prev.view_count + 1,
+          };
+        });
       } catch (error) {
-        console.error(error);
         setArticle(null);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
+    fetchArticleAndIncreaseView();
   }, [id]);
 
   const handleLike = async () => {
@@ -90,7 +91,6 @@ export default function ArticleDetailView({ id }: Props) {
   return (
     <main className="min-h-screen bg-white text-black">
       <section className="mx-auto max-w-3xl px-6 py-10">
-        <p className="mb-2 text-sm text-gray-500">Article ID: {id}</p>
         <h1 className="mb-4 text-4xl font-bold">{article.title}</h1>
         <div className="mb-6 flex gap-4 text-sm text-gray-500">
           <span>like: {article.like_count}</span>
