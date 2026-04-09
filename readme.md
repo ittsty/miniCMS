@@ -80,7 +80,7 @@ project-root/
 ## 1. Clone repository
 
 ```bash
-git clone <https://github.com/ittsty/miniCMS.git>
+git clone https://github.com/ittsty/miniCMS.git
 cd project-root
 ```
 
