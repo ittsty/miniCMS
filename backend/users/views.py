@@ -18,7 +18,7 @@ def auth_login(request):
     username = serializer.validated_data['username']
     password = serializer.validated_data['password']
 
-    user = authenticate(request, sername=username, password=password)
+    user = authenticate(request, username=username, password=password)
 
     if user is None:
             return Response(
