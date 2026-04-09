@@ -1,10 +1,10 @@
 import type { PublicArticle, ArticleDetail } from "@/types/article";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
+const API_URL =
+  process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL;
 export async function getPublishedArticlesServer(): Promise<PublicArticle[]> {
   try {
-    const res = await fetch(`${API_URL}/articles/`, {
+    const res = await fetch(`${API_URL}articles/`, {
       cache: "no-store",
     });
 
@@ -17,7 +17,7 @@ export async function getPublishedArticlesServer(): Promise<PublicArticle[]> {
 
 export async function getArticleDetailServer(id: string): Promise<ArticleDetail | null> {
   try {
-    const res = await fetch(`${API_URL}/articles/${id}/`, {
+    const res = await fetch(`${API_URL}articles/${id}/`, {
       cache: "no-store",
     });
 
