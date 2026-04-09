@@ -1,10 +1,20 @@
 import api from "@/lib/axios";
 
-type ArticlePayload = {
+export type ArticlePayload = {
   title: string;
   summary: string;
   content: string;
   status: "draft" | "published";
+};
+
+export type AdminArticle = {
+  id: number;
+  title: string;
+  summary: string;
+  content: string;
+  status: "draft" | "published";
+  like_count: number;
+  view_count: number;
 };
 
 export const articleServices = {
@@ -43,25 +53,25 @@ export const adminArticleServices = {
       throw error;
     }
   },
-  createArticle: async () => {
+  createArticle: async (data: ArticlePayload) => {
     try {
-      const res = await api.post("admin/articles/");
+      const res = await api.post("admin/articles/", data);
       return res.data;
     } catch (error: any) {
       throw error;
     }
   },
-  updateArticle: async (id: string, data: ArticlePayload) => {
+  updateArticle: async (id: number, data: ArticlePayload) => {
     try {
-      const res = await api.put(`admin/articles/${id}`, data);
+      const res = await api.put(`admin/articles/${id}/`, data);
       return res.data;
     } catch (error: any) {
       throw error;
     }
   },
-  deleteArticle: async (id: string) => {
+  deleteArticle: async (id: number) => {
     try {
-      const res = await api.delete(`admin/articles/${id}`);
+      const res = await api.delete(`admin/articles/${id}/`);
       return res.data;
     } catch (error: any) {
       throw error;
