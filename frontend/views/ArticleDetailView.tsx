@@ -1,10 +1,11 @@
 "use client";
 
 import { articleServices } from "@/services/article.service";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
   id: string;
+  initialArticle: Article | null;
 };
 
 type Article = {
@@ -16,19 +17,15 @@ type Article = {
   view_count: number;
 };
 
-export default function ArticleDetailView({ id }: Props) {
-  const [article, setArticle] = useState<Article | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function ArticleDetailView({ id, initialArticle }: Props) {
+  const [article, setArticle] = useState<Article | null>(initialArticle);
   const [likeLoading, setLikeLoading] = useState(false);
 
   useEffect(() => {
-    const fetchArticleAndIncreaseView = async () => {
+    const increaseView = async () => {
+      if (!initialArticle) return;
+
       try {
-        setLoading(true);
-
-        const data = await articleServices.getArticleDetail(id);
-        setArticle(data);
-
         const viewResult = await articleServices.increaseView(id);
         setArticle((prev) => {
           if (!prev) return prev;
@@ -38,17 +35,16 @@ export default function ArticleDetailView({ id }: Props) {
           };
         });
       } catch (error) {
-        setArticle(null);
-      } finally {
-        setLoading(false);
+        console.error("increase view failed:", error);
       }
     };
 
-    fetchArticleAndIncreaseView();
-  }, [id]);
+    increaseView();
+  }, [id, initialArticle]);
 
   const handleLike = async () => {
     if (!article || likeLoading) return;
+
     try {
       setLikeLoading(true);
       const updatedArticle = await articleServices.likeArticle(id);
@@ -68,16 +64,6 @@ export default function ArticleDetailView({ id }: Props) {
     }
   };
 
-  if (loading) {
-    return (
-      <main className="min-h-screen bg-white text-black">
-        <section className="mx-auto max-w-3xl px-6 py-10">
-          <p className="text-gray-500">Loading article...</p>
-        </section>
-      </main>
-    );
-  }
-
   if (!article) {
     return (
       <main className="min-h-screen bg-white text-black">
@@ -92,19 +78,23 @@ export default function ArticleDetailView({ id }: Props) {
     <main className="min-h-screen bg-white text-black">
       <section className="mx-auto max-w-3xl px-6 py-10">
         <h1 className="mb-4 text-4xl font-bold">{article.title}</h1>
+
         <div className="mb-6 flex gap-4 text-sm text-gray-500">
           <span>like: {article.like_count}</span>
           <span>view: {article.view_count}</span>
         </div>
+
         <p className="mb-8 text-lg text-gray-700">{article.summary}</p>
+
         <div className="prose max-w-none">
           <p>{article.content}</p>
         </div>
+
         <div className="mt-8">
           <button
             onClick={handleLike}
             disabled={likeLoading}
-            className="rounded-lg bg-pink-600 px-4 py-2 text-white disabled:opacity-50 shadow-md hover:bg-pink-400 hover:shadow-lg transition-all"
+            className="rounded-lg bg-pink-600 px-4 py-2 text-white shadow-md transition-all hover:bg-pink-400 hover:shadow-lg disabled:opacity-50"
           >
             {likeLoading ? "Liking..." : "Like Article"}
           </button>

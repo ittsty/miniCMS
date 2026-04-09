@@ -87,17 +87,6 @@ export default function AdminArticlesView() {
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      await authServices.logout();
-      router.replace("/login");
-    } catch (error) {
-      console.log("logout error:", error);
-    } finally {
-      router.replace("/login");
-    }
-  };
-
   if (loading) {
     return (
       <main className="min-h-screen bg-gray-50">
@@ -123,12 +112,6 @@ export default function AdminArticlesView() {
               className="rounded-lg bg-black px-4 py-2 text-white shadow-xs hover:bg-gray-900 hover:shadow-md"
             >
               + New Article
-            </button>
-            <button
-              onClick={handleLogout}
-              className="rounded-lg border px-4 py-2 shadow-xs hover:bg-gray-100 hover:shadow:md"
-            >
-              Logout
             </button>
           </div>
         </div>
