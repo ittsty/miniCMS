@@ -27,7 +27,7 @@ export default function AdminArticlesView() {
     const init = async () => {
       try {
         await authServices.me();
-        const data = await adminArticleServices.getAdminArticle();
+        const data = await adminArticleServices.getAdminArticles();
         setArticles(data);
       } catch (error) {
         router.replace("/login");
@@ -94,7 +94,7 @@ export default function AdminArticlesView() {
     } catch (error) {
       console.log("logout error:", error);
     } finally {
-        router.replace("/login");
+      router.replace("/login");
     }
   };
 
@@ -120,13 +120,13 @@ export default function AdminArticlesView() {
           <div className="flex gap-2">
             <button
               onClick={handleOpenCreate}
-              className="rounded-lg bg-black px-4 py-2 text-white"
+              className="rounded-lg bg-black px-4 py-2 text-white shadow-xs hover:bg-gray-900 hover:shadow-md"
             >
               + New Article
             </button>
             <button
               onClick={handleLogout}
-              className="rounded-lg border px-4 py-2"
+              className="rounded-lg border px-4 py-2 shadow-xs hover:bg-gray-100 hover:shadow:md"
             >
               Logout
             </button>
@@ -172,14 +172,14 @@ export default function AdminArticlesView() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleOpenEdit(article)}
-                          className="rounded-lg border px-3 py-1"
+                          className="rounded-lg border px-3 py-1 hover:shadow-md"
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => handleDelete(article.id)}
                           disabled={deleteLoadingId === article.id}
-                          className="rounded-lg border px-3 py-1 text-red-600 disabled:opacity-50"
+                          className="rounded-lg border px-3 py-1 text-red-600 disabled:opacity-50 hover:shadow-md"
                         >
                           {deleteLoadingId === article.id
                             ? "Deleting..."

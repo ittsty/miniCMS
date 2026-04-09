@@ -44,3 +44,4 @@ docker-compose.override.yml
 *.pem
 *.key
 backend/.env
+frontend/next-env.d.ts

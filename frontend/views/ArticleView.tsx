@@ -23,8 +23,12 @@ export default function ArticleDetailView({ id }: Props) {
   const fetchedRef = useRef(false);
 
   useEffect(() => {
+    fetchedRef.current = false;
+  }, [id]);
+
+  useEffect(() => {
     if (fetchedRef.current) return;
-    fetchedRef.current = true;
+    fetchedRef.current = true; // กัน dev mode unmount behavior
 
     const fetchData = async () => {
       try {
@@ -33,6 +37,7 @@ export default function ArticleDetailView({ id }: Props) {
         setArticle(data);
       } catch (error) {
         console.error(error);
+        setArticle(null);
       } finally {
         setLoading(false);
       }
@@ -99,7 +104,7 @@ export default function ArticleDetailView({ id }: Props) {
           <button
             onClick={handleLike}
             disabled={likeLoading}
-            className="rounded-lg bg-black px-4 py-2 text-white disabled:opacity-50"
+            className="rounded-lg bg-pink-600 px-4 py-2 text-white disabled:opacity-50 shadow-md hover:bg-pink-400 hover:shadow-lg transition-all"
           >
             {likeLoading ? "Liking..." : "Like Article"}
           </button>

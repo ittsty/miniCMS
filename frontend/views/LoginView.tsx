@@ -18,18 +18,18 @@ export default function LoginView() {
     setErrorMessage("");
 
     if (!username || !password) {
-      setErrorMessage("กรุณากรอก email และ password");
+      setErrorMessage("กรุณากรอก username และ password");
       return;
     }
 
     try {
       setLoading(true);
-      const data = await authServices.login({
+      await authServices.login({
         username,
         password,
       });
 
-      router.push("/admin/articles");
+      router.replace("/admin/articles");
     } catch (error: any) {
       const message =
         error?.response?.data?.detail ||
@@ -74,7 +74,7 @@ export default function LoginView() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-black px-4 py-2 text-white"
+            className="w-full rounded-lg bg-black px-4 py-2 text-white hover:shadow-lg hover:bg-gray-900"
           >
             {loading ? "Signing in..." : "Login"}
           </button>

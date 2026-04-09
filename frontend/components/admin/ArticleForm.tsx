@@ -28,6 +28,8 @@ export default function ArticleForm({
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
+    setErrorMessage("");
+
     if (mode === "edit" && initialData) {
       setForm({
         title: initialData.title,
@@ -48,7 +50,9 @@ export default function ArticleForm({
   if (!open) return null;
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({
@@ -79,7 +83,7 @@ export default function ArticleForm({
       setErrorMessage(
         error?.response?.data?.detail ||
           error?.response?.data?.message ||
-          "Something went wrong"
+          "Something went wrong",
       );
     } finally {
       setLoading(false);
@@ -95,7 +99,7 @@ export default function ArticleForm({
           </h2>
           <button
             onClick={onClose}
-            className="rounded-lg border px-3 py-1 text-sm"
+            className="rounded-lg border px-3 py-1 text-sm bg-white text-red-500 hover:bg-gray-100 hover:shadow-md"
             type="button"
           >
             Close
@@ -109,7 +113,7 @@ export default function ArticleForm({
               name="title"
               value={form.title}
               onChange={handleChange}
-              className="w-full rounded-lg border px-4 py-2 outline-none focus:border-black"
+              className="w-full rounded-lg border border-gray-600 px-4 py-2  focus:border-black"
               placeholder="Article title"
             />
           </div>
@@ -120,7 +124,7 @@ export default function ArticleForm({
               name="summary"
               value={form.summary}
               onChange={handleChange}
-              className="min-h-25 w-full rounded-lg border px-4 py-2 outline-none focus:border-black"
+              className="min-h-25 w-full rounded-lg border border-gray-600 px-4 py-2 outline-none focus:border-black"
               placeholder="Short summary"
             />
           </div>
@@ -131,7 +135,7 @@ export default function ArticleForm({
               name="content"
               value={form.content}
               onChange={handleChange}
-              className="min-h-45 w-full rounded-lg border px-4 py-2 outline-none focus:border-black"
+              className="min-h-45 w-full rounded-lg border border-gray-600 px-4 py-2 outline-none focus:border-black"
               placeholder="Article content"
             />
           </div>
@@ -142,7 +146,7 @@ export default function ArticleForm({
               name="status"
               value={form.status}
               onChange={handleChange}
-              className="w-full rounded-lg border px-4 py-2 outline-none focus:border-black"
+              className="w-full rounded-lg border border-gray-600 px-4 py-2 outline-none focus:border-black"
             >
               <option value="draft">draft</option>
               <option value="published">published</option>
@@ -156,15 +160,15 @@ export default function ArticleForm({
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-black px-4 py-2 text-white disabled:opacity-50"
+            className="rounded-lg bg-blue-500 px-4 py-2 text-white disabled:opacity-50 hover:bg-blue-600 shadow-md hover:shadow-lg"
           >
             {loading
               ? mode === "create"
                 ? "Creating..."
                 : "Updating..."
               : mode === "create"
-              ? "Create Article"
-              : "Update Article"}
+                ? "Create Article"
+                : "Update Article"}
           </button>
         </form>
       </div>
