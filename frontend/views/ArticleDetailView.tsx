@@ -14,13 +14,6 @@ export default function ArticleDetailView({ id, initialArticle }: Props) {
   const [likeLoading, setLikeLoading] = useState(false);
 
   useEffect(() => {
-    const viewedKey = `viewed-${id}`;
-    const alreadyViewed = sessionStorage.getItem(viewedKey);
-
-    if (alreadyViewed) return;
-
-    sessionStorage.setItem(viewedKey, "true");
-
     const increaseView = async () => {
       try {
         const viewResult = await articleServices.increaseView(id);
