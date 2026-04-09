@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
 import ArticleDetailView from "@/views/ArticleDetailView";
-import { articleServices } from "@/services/article.service";
+import { getArticleDetailServer } from "@/services/article.server";
 
 type Props = {
   params: {
@@ -8,12 +9,11 @@ type Props = {
 };
 
 export default async function ArticleDetailPage({ params }: Props) {
-  const { id } = await params;
-  let article = null;
-  try {
-    article = await articleServices.getArticleDetail(id);
-  } catch (error) {
-    article = null;
+  const { id } = await params
+  const article = await getArticleDetailServer(id);
+  if (!article) {
+    notFound();
   }
+
   return <ArticleDetailView id={id} initialArticle={article} />;
 }

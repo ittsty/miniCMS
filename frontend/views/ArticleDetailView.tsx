@@ -1,78 +1,69 @@
 "use client";
 
-import { articleServices } from "@/services/article.service";
 import { useEffect, useState } from "react";
+import { articleServices } from "@/services/article.service";
+import type { ArticleDetail } from "@/types/article";
 
 type Props = {
   id: string;
-  initialArticle: Article | null;
-};
-
-type Article = {
-  id: number;
-  title: string;
-  summary: string;
-  content: string;
-  like_count: number;
-  view_count: number;
+  initialArticle: ArticleDetail;
 };
 
 export default function ArticleDetailView({ id, initialArticle }: Props) {
-  const [article, setArticle] = useState<Article | null>(initialArticle);
+  const [article, setArticle] = useState<ArticleDetail>(initialArticle);
   const [likeLoading, setLikeLoading] = useState(false);
 
   useEffect(() => {
-    const increaseView = async () => {
-      if (!initialArticle) return;
+    const viewedKey = `viewed-${id}`;
+    const alreadyViewed = sessionStorage.getItem(viewedKey);
 
+    if (alreadyViewed) return;
+
+    sessionStorage.setItem(viewedKey, "true");
+
+    const increaseView = async () => {
       try {
         const viewResult = await articleServices.increaseView(id);
-        setArticle((prev) => {
-          if (!prev) return prev;
-          return {
-            ...prev,
-            view_count: viewResult?.view_count ?? prev.view_count + 1,
-          };
-        });
+        setArticle((prev) => ({
+          ...prev,
+          view_count: viewResult?.view_count ?? prev.view_count + 1,
+        }));
       } catch (error) {
         console.error("increase view failed:", error);
       }
     };
 
     increaseView();
-  }, [id, initialArticle]);
+  }, [id]);
 
   const handleLike = async () => {
-    if (!article || likeLoading) return;
+    if (likeLoading) return;
+
+    setArticle((prev) => ({
+      ...prev,
+      like_count: prev.like_count + 1,
+    }));
 
     try {
       setLikeLoading(true);
       const updatedArticle = await articleServices.likeArticle(id);
-
-      setArticle((prev) => {
-        if (!prev) return prev;
-        return {
+      if (updatedArticle?.like_count !== undefined) {
+        setArticle((prev) => ({
           ...prev,
-          like_count: updatedArticle?.like_count ?? prev.like_count + 1,
-          view_count: updatedArticle?.view_count ?? prev.view_count,
-        };
-      });
+          like_count: updatedArticle.like_count ?? prev.like_count,
+          view_count: updatedArticle.view_count ?? prev.view_count,
+        }));
+      }
     } catch (error) {
+      setArticle((prev) => ({
+        ...prev,
+        like_count: prev.like_count - 1,
+      }));
       console.error(error);
     } finally {
       setLikeLoading(false);
     }
   };
-
-  if (!article) {
-    return (
-      <main className="min-h-screen bg-white text-black">
-        <section className="mx-auto max-w-3xl px-6 py-10">
-          <p className="text-red-500">Article not found.</p>
-        </section>
-      </main>
-    );
-  }
 
   return (
     <main className="min-h-screen bg-white text-black">

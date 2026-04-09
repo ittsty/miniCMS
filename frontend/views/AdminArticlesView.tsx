@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   adminArticleServices,
-  type AdminArticle,
-  type ArticlePayload,
 } from "@/services/article.service";
 import { authServices } from "@/services/auth.service";
 import ArticleForm from "@/components/admin/ArticleForm";
+import { AdminArticle, ArticlePayload } from "@/types/article";
 
 export default function AdminArticlesView() {
   const router = useRouter();

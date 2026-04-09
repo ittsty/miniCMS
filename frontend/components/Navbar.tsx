@@ -6,7 +6,6 @@ import { authServices } from "@/services/auth.service";
 
 type User = {
   id: number;
-  email?: string;
   username?: string;
 };
 

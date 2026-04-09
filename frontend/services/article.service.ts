@@ -1,29 +1,5 @@
 import api from "@/lib/axios";
-
-export type ArticlePayload = {
-  title: string;
-  summary: string;
-  content: string;
-  status: "draft" | "published";
-};
-
-export type AdminArticle = {
-  id: number;
-  title: string;
-  summary: string;
-  content: string;
-  status: "draft" | "published";
-  like_count: number;
-  view_count: number;
-};
-
-export type PublicArticle = {
-  id: number;
-  title: string;
-  summary: string;
-  like_count: number;
-  view_count: number;
-};
+import { ArticlePayload } from "@/types/article";
 
 export const articleServices = {
   getArticles: async () => {
